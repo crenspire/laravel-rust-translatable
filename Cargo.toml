@@ -1,0 +1,24 @@
+[package]
+name = "crenspire-translatable"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+repository = "https://github.com/crenspire/laravel-rust-translatable"
+description = "Translatable model attributes for Laravel Rust: JSON columns of one string per locale, the request's locale with fallbacks, JSON path queries, validation rules, and localized JSON."
+keywords = ["laravel", "translation", "i18n", "locale", "json"]
+categories = ["web-programming", "database"]
+readme = "README.md"
+include = ["src/**", "Cargo.toml", "README.md", "LICENSE"]
+
+[lib]
+name = "crenspire_translatable"
+
+[dependencies]
+laravel-rust = { version = "0.3", default-features = false, features = ["database"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+
+[dev-dependencies]
+laravel-rust = { version = "0.3", default-features = false, features = ["database-sqlite"] }
