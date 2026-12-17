@@ -2,7 +2,7 @@
 
 use std::collections::BTreeMap;
 
-use laravel::validation::{Field, InputValue, Message, RuleError, ValidationRule};
+use laravel::validation::{Field, Message, RuleError, ValidationRule};
 
 use crate::config::{TranslatableConfig, valid_locale};
 
@@ -124,10 +124,14 @@ fn translations_of(field: &Field<'_>) -> Result<BTreeMap<String, Option<String>>
     };
     object
         .iter()
-        .map(|(locale, text)| match text {
-            InputValue::Null => Ok((locale.clone(), None)),
-            InputValue::String(text) => Ok((locale.clone(), Some(text.clone()))),
-            _ => Err(reject()),
+        .map(|(locale, text)| {
+            if text.is_null() {
+                Ok((locale.clone(), None))
+            } else if let Some(text) = text.as_str() {
+                Ok((locale.clone(), Some(text.to_owned())))
+            } else {
+                Err(reject())
+            }
         })
         .collect()
 }

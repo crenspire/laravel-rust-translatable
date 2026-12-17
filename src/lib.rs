@@ -44,7 +44,7 @@
 //! | `TRANSLATABLE_QUERY` | `locale` | Query parameter that picks the locale; empty turns it off. |
 //! | `TRANSLATABLE_ACCEPT_LANGUAGE` | `true` | Pick the locale from `Accept-Language`. |
 //!
-//! The package targets Laravel Rust 0.3, which is in beta, and may need changes when the framework
+//! The package targets Laravel Rust 0.4, which is in beta, and may need changes when the framework
 //! releases breaking changes.
 
 #![warn(missing_docs)]
